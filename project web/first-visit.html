@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>First Visit | PULSE Fitness</title>
+  <script src="js/tailwind.js"></script>
+</head>
+<body class="bg-[#111315] text-white flex flex-col min-h-screen">
+  <header class="bg-[#111315] border-b border-[#34383A] sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-5 md:px-8 py-3.5 flex items-center justify-between">
+      <a href="index.html" aria-label="Pulse Fitness home" class="text-2xl font-extrabold tracking-tight text-[#D7FF45]">PULSE</a>
+      <button type="button" aria-label="Navigation menu" aria-expanded="false" aria-controls="site-nav" class="md:hidden text-2xl w-11 h-11" id="nav-toggle">&#9776;</button>
+      <nav id="site-nav" aria-label="Main navigation" class="hidden absolute top-full left-0 w-full bg-[#111315] border-b border-[#34383A] flex-col gap-5 p-5 md:static md:flex md:w-auto md:flex-row md:items-center md:border-0 md:p-0 md:gap-8">
+        <a href="index.html" class="hover:text-[#D7FF45]">Home</a>
+        <a href="memberships.html" class="hover:text-[#D7FF45]">Memberships</a>
+        <a href="first-visit.html" aria-current="page" class="text-[#D7FF45] font-bold">First Visit</a>
+        <a href="contact.html" class="hover:text-[#D7FF45]">Contact</a>
+        <a href="memberships.html" class="md:hidden bg-[#D7FF45] text-[#111315] text-center font-bold px-5 py-2.5 rounded-lg">Join Now</a>
+      </nav>
+      <a href="memberships.html" class="hidden md:inline-block bg-[#D7FF45] text-[#111315] font-bold px-5 py-2.5 rounded-lg hover:bg-white">Join Now</a>
+    </div>
+  </header>
+  <!-- Команде: для перехода сюда из соседней страницы используйте href="first-visit.html".
+       В её меню атрибут aria-current="page" должен стоять на ссылке этой страницы. -->
+
+  <main class="flex-grow">
+    <div class="mx-auto max-w-7xl px-5 md:px-8">
+      <div class="border-b border-[#383B3E] pt-8 pb-5 md:flex md:items-end md:justify-between md:gap-8 md:pt-14 md:pb-7">
+        <h1 class="text-6xl font-extrabold uppercase leading-none tracking-tighter lg:text-8xl">
+          First <span class="text-[#D7FF45]">visit.</span>
+        </h1>
+        <p class="mt-3 max-w-[42ch] leading-relaxed text-[#AFB1B3] md:mt-0 md:max-w-[30ch]">
+          From the front desk to the training floor, here’s how to plan your first session at PULSE.
+        </p>
+      </div>
+
+      <section aria-labelledby="route-title" class="mx-auto grid max-w-5xl items-center gap-6 pt-5 pb-8 md:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] md:gap-8 md:pt-8 md:pb-14 lg:gap-16">
+        <figure class="mx-auto w-full max-w-[22rem]">
+          <img src="images/first-visit-portrait.png" alt="Athlete posing with both arms raised in a dimly lit gym"
+               class="block aspect-[11/14] w-full rounded-xl bg-black object-contain [object-view-box:inset(18.5%_6%)]">
+        </figure>
+        <div>
+          <h2 id="route-title" class="text-3xl font-extrabold uppercase leading-none tracking-tighter lg:text-4xl">Your first session</h2>
+          <ol class="mt-5 divide-y divide-[#383B3E] border-t border-[#383B3E]" role="list">
+            <li class="flex gap-4 py-4">
+              <span aria-hidden="true" class="w-8 shrink-0 pt-1 font-mono text-xs font-semibold text-[#D7FF45]">01</span>
+              <div>
+                <h3 class="text-lg font-bold">Before you arrive</h3>
+                <p class="mt-1 text-[#AFB1B3]"><a href="contact.html" class="text-white underline underline-offset-4 hover:text-[#D7FF45]">Contact the team</a> to arrange a tour or ask which trial options are available.</p>
+              </div>
+            </li>
+            <li class="flex gap-4 py-4">
+              <span aria-hidden="true" class="w-8 shrink-0 pt-1 font-mono text-xs font-semibold text-[#D7FF45]">02</span>
+              <div>
+                <h3 class="text-lg font-bold">Find your bearings</h3>
+                <p class="mt-1 text-[#AFB1B3]">Start at reception. Ask to see the changing rooms, water station and the area where you’d like to train.</p>
+              </div>
+            </li>
+            <li class="flex gap-4 py-4">
+              <span aria-hidden="true" class="w-8 shrink-0 pt-1 font-mono text-xs font-semibold text-[#D7FF45]">03</span>
+              <div>
+                <h3 class="text-lg font-bold">Meet your coach</h3>
+                <p class="mt-1 text-[#AFB1B3]">Tell your coach what you want to try. Ask them to show you how to set up your first piece of equipment.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+      <!-- Команде: фотография берётся из общей папки images. Если замените снимок,
+           обновите также описание alt, которое читают экранные дикторы. -->
+    </div>
+
+    <section aria-labelledby="pack-title" class="border-y border-[#383B3E] bg-[#1D2023] py-8 md:py-10">
+      <div class="mx-auto flex max-w-7xl flex-col gap-4 px-5 md:px-8 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
+        <div>
+          <h2 id="pack-title" class="text-3xl font-extrabold uppercase leading-none tracking-tighter lg:text-4xl">Pack your bag</h2>
+          <p class="mt-1 text-[#AFB1B3]">Tick off the essentials as you pack.</p>
+        </div>
+        <fieldset class="flex min-w-0 flex-wrap gap-2.5">
+          <legend class="sr-only">Gym bag checklist</legend>
+          <label class="flex cursor-pointer items-center gap-2 rounded-lg border border-[#61666A] px-4 py-3 focus-within:ring-2">
+            <input type="checkbox" class="peer h-4 w-4 accent-[#D7FF45]">
+            <span class="peer-checked:text-[#D7FF45]">Training shoes</span>
+          </label>
+          <label class="flex cursor-pointer items-center gap-2 rounded-lg border border-[#61666A] px-4 py-3 focus-within:ring-2">
+            <input type="checkbox" class="peer h-4 w-4 accent-[#D7FF45]">
+            <span class="peer-checked:text-[#D7FF45]">Water bottle</span>
+          </label>
+          <label class="flex cursor-pointer items-center gap-2 rounded-lg border border-[#61666A] px-4 py-3 focus-within:ring-2">
+            <input type="checkbox" class="peer h-4 w-4 accent-[#D7FF45]">
+            <span class="peer-checked:text-[#D7FF45]">Hand towel</span>
+          </label>
+        </fieldset>
+      </div>
+    </section>
+    <!-- Команде: для новой вещи скопируйте один label внутри fieldset.
+         Сначала должен идти input.peer, затем подпись: от этого зависит подсветка при выборе. -->
+
+    <section aria-labelledby="next-title" class="mx-auto grid max-w-7xl gap-6 px-5 py-10 md:grid-cols-[2fr_3fr] md:gap-12 md:px-8 md:py-16">
+      <div>
+        <h2 id="next-title" class="text-3xl font-extrabold uppercase leading-none tracking-tighter lg:text-4xl">After your visit</h2>
+        <p class="mt-3 max-w-sm leading-relaxed text-[#AFB1B3]">Found something you enjoyed? Use your first session to decide what to try next.</p>
+      </div>
+      <ul class="divide-y divide-[#383B3E] border-y border-[#383B3E]">
+        <li>
+          <a href="memberships.html#training" class="group flex items-center justify-between gap-5 py-4 hover:text-[#D7FF45]">
+            <span><strong class="block text-lg">Explore the workouts</strong><span class="text-sm text-[#AFB1B3]">See what strength, cardio and group sessions involve.</span></span>
+            <span aria-hidden="true" class="text-2xl text-[#D7FF45]">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="contact.html" class="flex items-center justify-between gap-5 py-4 hover:text-[#D7FF45]">
+            <span><strong class="block text-lg">Find a coach</strong><span class="text-sm text-[#AFB1B3]">Read the coach profiles and find a match for your goals.</span></span>
+            <span aria-hidden="true" class="text-2xl text-[#D7FF45]">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="memberships.html#pricing" class="flex items-center justify-between gap-5 py-4 hover:text-[#D7FF45]">
+            <span><strong class="block text-lg">Compare memberships</strong><span class="text-sm text-[#AFB1B3]">Check which training options each plan includes.</span></span>
+            <span aria-hidden="true" class="text-2xl text-[#D7FF45]">→</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- Команде: ссылки #training и #pricing ведут к разделам страницы Memberships. -->
+  </main>
+  <footer class="bg-[#1D2023] border-t border-[#34383A]">
+    <div class="max-w-7xl mx-auto px-5 md:px-8 py-12">
+
+      <div class="flex flex-col md:flex-row justify-between gap-10">
+
+        <!-- Brand -->
+        <div>
+          <h3 class="text-2xl font-extrabold">
+            <span class="text-[#D7FF45]">PULSE</span>
+          </h3>
+
+          <p class="text-[#A1A1AA] mt-3">
+            Train harder. Get stronger.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-bold mb-4 text-[#D7FF45]">Quick Links</h4>
+
+          <div class="flex flex-col gap-3 text-[#A1A1AA]">
+            <a href="index.html" class="hover:text-[#D7FF45]">
+              Home
+            </a>
+
+            <a href="memberships.html" class="hover:text-[#D7FF45]">
+              Memberships
+            </a>
+
+            <a href="contact.html" class="hover:text-[#D7FF45]">
+              Contact
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-bold mb-4 text-[#D7FF45]">Contact Us</h4>
+
+          <div class="flex flex-col gap-3 text-[#A1A1AA]">
+            <p>Almaty, Kazakhstan</p>
+
+            <a href="tel:+77778502430" class="hover:text-[#D7FF45]">
+              +7 777 850 24 30
+            </a>
+
+            <a href="mailto:pulse2026@gmail.com" class="hover:text-[#D7FF45]">
+              pulse2026@gmail.com
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="border-t border-[#34383A] mt-10 pt-6 text-sm text-[#A1A1AA] text-center">
+        © 2026 PULSE FITNESS. All rights reserved.
+      </div>
+
+    </div>
+  </footer>
+  <script>
+    const menuButton = document.getElementById("nav-toggle");
+    const navigation = document.getElementById("site-nav");
+
+    function setMenuOpen(open) {
+      menuButton.setAttribute("aria-expanded", String(open));
+      navigation.classList.toggle("hidden", !open);
+      navigation.classList.toggle("flex", open);
+    }
+
+    menuButton.addEventListener("click", () => {
+      setMenuOpen(menuButton.getAttribute("aria-expanded") === "false");
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+        setMenuOpen(false);
+        menuButton.focus();
+      }
+    });
+  </script>
+</body>
+</html>
