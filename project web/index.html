@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PulseHome</title>
-  <script src="js/tailwind.js" defer></script>
+  <script src="js/tailwind.js"></script>
   <link rel="stylesheet" href="css/theme.css">
   <script src="js/common.js" defer></script>
   <script src="js/home.js" defer></script>
@@ -19,14 +19,16 @@
         <span class="text-[#D7FF45]">PULSE</span>
       </a>
 
-      <input type="checkbox" id="menu-toggle" class="peer hidden">
+           <button type="button" id="nav-toggle" aria-label="Navigation menu" aria-expanded="false" 
+           aria-controls="site-nav" class="md:hidden cursor-pointer text-white text-3xl select-none ml-auto mr-3">
+           &#9776;
+          </button>
 
-      <label for="menu-toggle" class="md:hidden cursor-pointer text-white text-3xl select-none">
-        &#9776;
-      </label>
-
-      <nav class="hidden peer-checked:flex absolute top-[73px] left-0 w-full bg-[#111315] border-b border-[#34383A] flex-col gap-5 p-5 z-50 md:static md:flex md:w-auto md:flex-row md:items-center md:border-0 md:p-0 md:gap-8">
-        <a href="index.html" class="text-[#D7FF45] font-bold">
+      <nav id="site-nav" aria-label="Main navigation" class="hidden absolute top-full 
+      left-0 w-full bg-[#111315] border-b border-[#34383A] flex-col gap-5 p-5 z-50 md:static 
+      md:flex md:w-auto md:flex-row md:items-center md:border-0 md:p-0 md:gap-8">
+      
+      <a href="index.html" class="text-[#D7FF45] font-bold">
           Home
         </a>
         <a href="memberships.html" class="text-white hover:text-[#D7FF45] transition-colors">
