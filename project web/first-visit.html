@@ -5,12 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>First Visit | PULSE Fitness</title>
   <script src="js/tailwind.js"></script>
+  <link rel="stylesheet" href="css/theme.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/first-visit.js" defer></script>
 </head>
 <body class="bg-[#111315] text-white flex flex-col min-h-screen">
   <header class="bg-[#111315] border-b border-[#34383A] sticky top-0 z-50">
     <div class="max-w-7xl mx-auto px-5 md:px-8 py-3.5 flex items-center justify-between">
       <a href="index.html" aria-label="Pulse Fitness home" class="text-2xl font-extrabold tracking-tight text-[#D7FF45]">PULSE</a>
-      <button type="button" aria-label="Navigation menu" aria-expanded="false" aria-controls="site-nav" class="md:hidden text-2xl w-11 h-11" id="nav-toggle">&#9776;</button>
+      <button type="button" aria-label="Navigation menu" aria-expanded="false" aria-controls="site-nav" class="md:hidden text-2xl w-11 h-11 ml-auto mr-3" id="nav-toggle">&#9776;</button>
       <nav id="site-nav" aria-label="Main navigation" class="hidden absolute top-full left-0 w-full bg-[#111315] border-b border-[#34383A] flex-col gap-5 p-5 md:static md:flex md:w-auto md:flex-row md:items-center md:border-0 md:p-0 md:gap-8">
         <a href="index.html" class="hover:text-[#D7FF45]">Home</a>
         <a href="memberships.html" class="hover:text-[#D7FF45]">Memberships</a>
@@ -19,6 +22,7 @@
         <a href="memberships.html" class="md:hidden bg-[#D7FF45] text-[#111315] text-center font-bold px-5 py-2.5 rounded-lg">Join Now</a>
       </nav>
       <a href="memberships.html" class="hidden md:inline-block bg-[#D7FF45] text-[#111315] font-bold px-5 py-2.5 rounded-lg hover:bg-white">Join Now</a>
+    <button type="button" id="theme-toggle" aria-label="Switch to light theme" aria-pressed="false" class="shrink-0 border border-[#34383A] rounded-lg px-3 py-2 text-sm font-semibold hover:text-[#D7FF45]">Light</button>
     </div>
   </header>
   <!-- Команде: для перехода сюда из соседней страницы используйте href="first-visit.html".
@@ -183,26 +187,6 @@
 
     </div>
   </footer>
-  <script>
-    const menuButton = document.getElementById("nav-toggle");
-    const navigation = document.getElementById("site-nav");
-
-    function setMenuOpen(open) {
-      menuButton.setAttribute("aria-expanded", String(open));
-      navigation.classList.toggle("hidden", !open);
-      navigation.classList.toggle("flex", open);
-    }
-
-    menuButton.addEventListener("click", () => {
-      setMenuOpen(menuButton.getAttribute("aria-expanded") === "false");
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
-        setMenuOpen(false);
-        menuButton.focus();
-      }
-    });
-  </script>
+  <button id="scroll-top" type="button" aria-label="Scroll to top" class="hidden fixed bottom-5 right-5 z-40 bg-[#D7FF45] text-[#111315] font-bold rounded-full w-12 h-12 shadow-lg">↑</button>
 </body>
 </html>
