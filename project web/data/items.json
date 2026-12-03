@@ -1,1 +1,75 @@
+[
+  {
+    "id": 1,
+    "name": "Strength Training",
+    "category": "Strength",
+    "image": "images/training-strength.jpg",
+    "alt": "Strength training in the gym",
+    "description": "Build muscle, increase strength and improve your overall physical performance.",
+    "details": "Free Weights · Machines"
+  },
+  {
+    "id": 2,
+    "name": "Cardio & Endurance",
+    "category": "Cardio",
+    "image": "images/training-cardio.jpg",
+    "alt": "Cardio training on a treadmill",
+    "description": "Improve your stamina, cardiovascular health and endurance through effective workouts.",
+    "details": "Treadmills · Cycling"
+  },
+  {
+    "id": 3,
+    "name": "Group Classes",
+    "category": "Group",
+    "image": "images/training-group.jpg",
+    "alt": "Group fitness class",
+    "description": "Stay motivated and enjoy energetic training sessions with professional instructors.",
+    "details": "HIIT · Functional Training"
+  },
+  {
+    "id": 4,
+    "name": "Personal Training",
+    "category": "Personal",
+    "image": "images/training-personal.jpg",
+    "alt": "Personal trainer helping a client",
+    "description": "Work one-on-one with a professional trainer and follow a personalized fitness plan.",
+    "details": "Individual Coaching · Progress Tracking"
+  },
+  {
+    "id": 5,
+    "name": "Functional Training",
+    "category": "Strength",
+    "image": "images/training-strength.jpg",
+    "alt": "Strength training in the gym",
+    "description": "Develop practical strength, balance and coordination with full-body exercises.",
+    "details": "Full-body Workouts · Mobility"
+  },
+  {
+    "id": 6,
+    "name": "Indoor Cycling",
+    "category": "Cardio",
+    "image": "images/training-cardio.jpg",
+    "alt": "Cardio training on a treadmill",
+    "description": "Build cardiovascular endurance with guided cycling sessions.",
+    "details": "Cycling · Endurance"
+  },
+  {
+    "id": 7,
+    "name": "Yoga & Stretching",
+    "category": "Group",
+    "image": "images/training-group.jpg",
+    "alt": "Group fitness class",
+    "description": "Improve flexibility and mobility with guided low-impact sessions.",
+    "details": "Stretching · Mobility"
+  },
+  {
+    "id": 8,
+    "name": "Individual Coaching",
+    "category": "Personal",
+    "image": "images/training-personal.jpg",
+    "alt": "Personal trainer helping a client",
+    "description": "Set fitness goals and work through a training routine with individual support.",
+    "details": "Goal Setting · Technique"
+  }
+]
 
