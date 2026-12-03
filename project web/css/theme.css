@@ -1,1 +1,21 @@
+/* Theme overrides only: all layout and spacing remain Tailwind utilities. */
+body { color-scheme: dark; }
+body.light-theme { color-scheme: light; color: #202327; }
+.light-theme[class~="bg-[#111315]"], .light-theme [class~="bg-[#111315]"] { background-color: #f5f6f4; }
+.light-theme [class~="bg-[#1D2023]"] { background-color: #fff; }
+.light-theme [class~="bg-[#34383A]"] { background-color: #e3e7df; }
+.light-theme[class~="text-white"], .light-theme[class~="text-[#FFFFFF]"], .light-theme [class~="text-white"], .light-theme [class~="text-[#FFFFFF]"] { color: #202327; }
+.light-theme [class~="text-[#A1A1AA]"], .light-theme [class~="text-[#AFB1B3]"] { color: #525960; }
+.light-theme [class~="text-[#D7FF45]"] { color: #465d00; }
+.light-theme [class~="border-[#34383A]"], .light-theme [class~="border-[#383B3E]"], .light-theme [class~="border-[#61666A]"] { border-color: #cbd1c6; }
+.light-theme [class~="divide-[#383B3E]"] > :not(:last-child) { border-color: #cbd1c6; }
+.light-theme [class~="placeholder-[#A1A1AA]"]::placeholder { color: #60666d; }
+.light-theme [class~="hover:text-[#D7FF45]"]:hover { color: #465d00; }
+.light-theme [class~="hover:text-[#111315]"]:hover { color: #111315; }
+.light-theme [class~="hover:border-[#D7FF45]"]:hover, .light-theme [class~="focus:border-[#D7FF45]"]:focus { border-color: #607d00; }
+.light-theme [class~="hover:bg-[#D7FF45]"]:hover { background-color: #d7ff45; }
+.light-theme [class~="peer"]:checked ~ [class~="peer-checked:text-[#D7FF45]"] { color: #465d00; }
+.form-error, .counter-warning { color: #fca5a5; }
+.light-theme .form-error, .light-theme .counter-warning { color: #b91c1c; }
+.invalid-field { border-color: #dc2626 !important; }
 
