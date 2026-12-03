@@ -5,18 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Memberships</title>
     <script src="js/tailwind.js"></script>
+  <link rel="stylesheet" href="css/theme.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/memberships.js" defer></script>
 </head>
 <body class="min-h-screen flex flex-col bg-[#111315] text-white">
-<header class="sticky top-0 z-50 relative bg-[#111315] border-b border-[#34383A]">
+<header class="sticky top-0 z-50 bg-[#111315] border-b border-[#34383A]">
 <div class="max-w-7xl mx-auto px-5 md:px-8 py-5 flex items-center justify-between">
     <a href="memberships.html" class="text-2xl font-extrabold tracking-tight">
         <span class="text-[#D7FF45]">PULSE</span>
     </a>
-    <input type="checkbox" id="menu-toggle" class="peer hidden">
-    <label for="menu-toggle" class="md:hidden cursor-pointer text-3xl">
-        &#9776;
-    </label>
-    <nav class="hidden peer-checked:flex absolute top-full left-0 w-full bg-[#111315] border-b border-[#34383A] flex-col gap-5 p-5 z-50 md:static md:flex md:w-auto md:flex-row md:items-center md:border-0 md:p-0 md:gap-8">
+    <button type="button" id="nav-toggle" aria-label="Navigation menu" aria-expanded="false" aria-controls="site-nav" class="md:hidden cursor-pointer text-3xl ml-auto mr-3">&#9776;</button>
+    <nav id="site-nav" aria-label="Main navigation" class="hidden absolute top-full left-0 w-full bg-[#111315] border-b border-[#34383A] flex-col gap-5 p-5 z-50 md:static md:flex md:w-auto md:flex-row md:items-center md:border-0 md:p-0 md:gap-8">
         <a href="index.html" class="text-white hover:text-[#D7FF45]">
             Home
         </a>
@@ -33,7 +33,8 @@
           Join Now
         </a>
       </div>
-</div>
+<button type="button" id="theme-toggle" aria-label="Switch to light theme" aria-pressed="false" class="shrink-0 border border-[#34383A] rounded-lg px-3 py-2 text-sm font-semibold hover:text-[#D7FF45]">Light</button>
+    </div>
 </header>
 <main class="flex-1">
     <section id="introduction" class="bg-[#1D2023] border-b border-[#34383A]">
@@ -68,68 +69,24 @@
                     Choose the workout that matches your goals and lifestyle.
                 </p>
             </div>
-            <div class="flex flex-wrap gap-6">
-                <article class="w-full md:w-[calc((100%-24px)/2)] lg:w-[calc((100%-72px)/4)] bg-[#1D2023] rounded-xl overflow-hidden">
-                    <img src="images/training-strength.jpg" alt="Strength training in the gym" class="w-full h-52 object-cover">
-                    <div class="p-6">
-                        <h3 class="text-white text-xl font-bold mb-3">
-                            Strength Training
-                        </h3>
-                        <p class="text-[#A1A1AA] text-sm leading-relaxed mb-5">
-                            Build muscle, increase strength and improve
-                            your overall physical performance.
-                        </p>
-                        <p class="text-[#D7FF45] text-sm font-semibold">
-                            Free Weights · Machines
-                        </p>
-                    </div>
-                </article>
-                <article class="w-full md:w-[calc((100%-24px)/2)] lg:w-[calc((100%-72px)/4)] bg-[#1D2023] rounded-xl overflow-hidden">
-                    <img src="images/training-cardio.jpg" alt="Cardio training on a treadmill" class="w-full h-52 object-cover">
-                    <div class="p-6">
-                        <h3 class="text-white text-xl font-bold mb-3">
-                            Cardio & Endurance
-                        </h3>
-                        <p class="text-[#A1A1AA] text-sm leading-relaxed mb-5">
-                            Improve your stamina, cardiovascular health
-                            and endurance through effective workouts.
-                        </p>
-                        <p class="text-[#D7FF45] text-sm font-semibold">
-                            Treadmills · Cycling
-                        </p>
-                    </div>
-                </article>
-                <article class="w-full md:w-[calc((100%-24px)/2)] lg:w-[calc((100%-72px)/4)] bg-[#1D2023] rounded-xl overflow-hidden">
-                    <img src="images/training-group.jpg" alt="Group fitness class" class="w-full h-52 object-cover">
-                    <div class="p-6">
-                        <h3 class="text-white text-xl font-bold mb-3">
-                            Group Classes
-                        </h3>
-                        <p class="text-[#A1A1AA] text-sm leading-relaxed mb-5">
-                            Stay motivated and enjoy energetic training
-                            sessions with professional instructors.
-                        </p>
-                        <p class="text-[#D7FF45] text-sm font-semibold">
-                            HIIT · Functional Training
-                        </p>
-                    </div>
-                </article>
-                <article class="w-full md:w-[calc((100%-24px)/2)] lg:w-[calc((100%-72px)/4)] bg-[#1D2023] rounded-xl overflow-hidden">
-                    <img src="images/training-personal.jpg" alt="Personal trainer helping a client" class="w-full h-52 object-cover">
-                    <div class="p-6">
-                        <h3 class="text-white text-xl font-bold mb-3">
-                            Personal Training
-                        </h3>
-                        <p class="text-[#A1A1AA] text-sm leading-relaxed mb-5">
-                            Work one-on-one with a professional trainer
-                            and follow a personalized fitness plan.
-                        </p>
-                        <p class="text-[#D7FF45] text-sm font-semibold">
-                            Individual Coaching · Progress Tracking
-                        </p>
-                    </div>
-                </article>
+            <div class="mb-8 flex flex-col sm:flex-row gap-4">
+                <div class="flex-1">
+                    <label for="program-search" class="block text-sm font-semibold mb-2">Search programs</label>
+                    <input id="program-search" type="search" placeholder="Search training programs..." class="w-full bg-[#1D2023] border border-[#34383A] rounded-lg px-4 py-3 text-white">
+                </div>
+                <div class="sm:w-56">
+                    <label for="program-category" class="block text-sm font-semibold mb-2">Category</label>
+                    <select id="program-category" class="w-full bg-[#1D2023] border border-[#34383A] rounded-lg px-4 py-3 text-white">
+                        <option value="All">All programs</option>
+                        <option>Strength</option>
+                        <option>Cardio</option>
+                        <option>Group</option>
+                        <option>Personal</option>
+                    </select>
+                </div>
             </div>
+            <p id="program-status" class="text-[#A1A1AA] mb-4" role="status">Loading...</p>
+            <div id="training-cards" class="flex flex-wrap gap-6"></div>
         </div>
     </section>
     <section id="pricing" class="bg-[#1D2023] py-16 md:py-24">
@@ -255,6 +212,29 @@
             <p class="text-[#A1A1AA] text-sm text-center mt-6">
                 All prices are in KZT per month.
             </p>
+            <div class="mt-10 rounded-xl border border-[#34383A] bg-[#111315] p-6">
+                <h3 class="text-white text-2xl font-bold mb-2">MEMBERSHIP <span class="text-[#D7FF45]">CALCULATOR.</span></h3>
+                <p class="text-[#A1A1AA] mb-6">Choose a plan and duration to estimate your total.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label for="plan" class="block text-sm font-semibold mb-2">Membership plan</label>
+                        <select id="plan" class="w-full bg-[#1D2023] border border-[#34383A] rounded-lg px-4 py-3 text-white">
+                            <option value="15000">Basic — 15,000 ₸ / month</option>
+                            <option value="25000" selected>Standard — 25,000 ₸ / month</option>
+                            <option value="40000">Premium — 40,000 ₸ / month</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="months" class="block text-sm font-semibold mb-2">Duration: <span id="months-value">3</span> month(s)</label>
+                        <input id="months" type="range" min="1" max="12" value="3" class="w-full accent-[#D7FF45]">
+                        <div class="flex justify-between text-sm text-[#A1A1AA]"><span>1 month</span><span>12 months</span></div>
+                    </div>
+                </div>
+                <div class="mt-6 border-t border-[#34383A] pt-5">
+                    <p class="text-[#A1A1AA] text-sm">Total price</p>
+                    <p id="total-price" class="text-[#D7FF45] text-3xl font-bold" aria-live="polite">75,000 ₸</p>
+                </div>
+            </div>
         </div>
     </section>
     <section id="faq" class="bg-[#111315] py-16 md:py-24">
