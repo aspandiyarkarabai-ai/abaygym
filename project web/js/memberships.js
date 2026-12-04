@@ -1,4 +1,3 @@
-// R3: Load training data and create filterable cards (JSON bonus).
 const trainingCards = document.querySelector("#training-cards");
 const programStatus = document.querySelector("#program-status");
 const programSearch = document.querySelector("#program-search");
