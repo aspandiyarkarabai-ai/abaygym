@@ -1,12 +1,22 @@
-// Extra: Show a return-to-top button after scrolling down.
-const scrollTopButton = document.querySelector("#scroll-top");
-
-function updateScrollButton() {
-    scrollTopButton.classList.toggle("hidden", window.scrollY < 400);
+const topButton = document.querySelector("#scroll-top");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+function scrollToPosition(top) {
+    window.scrollTo({ top, behavior: reducedMotion.matches ? "instant" : "smooth" });
 }
 
-window.addEventListener("scroll", updateScrollButton);
-scrollTopButton.addEventListener("click", () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+// показываем кнопку после 400 пикселей и заполняем кольцо по мере прокрутки
+function updateButtons() {
+    const height = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const progress = Math.min(100, Math.max(0, Math.round(100 * window.scrollY / height)));
+    topButton.style.setProperty("--scroll-progress", progress + "%");
+    topButton.classList.toggle("hidden", window.scrollY < 400);
+}
+
+// возвращаем фокус к заголовку страницы
+topButton.addEventListener("click", () => {
+    document.querySelector("#visit-title").focus({ preventScroll: true });
+    scrollToPosition(0);
 });
-updateScrollButton();
+window.addEventListener("scroll", updateButtons, { passive: true });
+window.addEventListener("resize", updateButtons);
+window.addEventListener("pageshow", updateButtons);
