@@ -4,24 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ABAYGYM - Coaches & Contact</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind.js"></script>
+  <link rel="stylesheet" href="css/theme.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/contact.js" defer></script>
 </head>
 <body class="bg-[#111315] text-[#FFFFFF] font-sans antialiased selection:bg-[#D7FF45] selection:text-[#111315]">
 
-  <header class="sticky top-0 z-50 relative bg-[#111315] border-b border-[#34383A]">
+  <header class="sticky top-0 z-50 bg-[#111315] border-b border-[#34383A]">
     <div class="max-w-7xl mx-auto px-5 md:px-8 py-5 flex items-center justify-between">
       
       <a href="index.html" class="text-2xl font-extrabold tracking-tight">
         <span class="text-[#D7FF45]">PULSE</span>
       </a>
 
-      <input type="checkbox" id="menu-toggle" class="peer hidden">
+      <button type="button" id="nav-toggle" aria-label="Navigation menu" aria-expanded="false" aria-controls="site-nav" class="md:hidden cursor-pointer text-3xl ml-auto mr-3">&#9776;</button>
 
-      <label for="menu-toggle" class="md:hidden cursor-pointer text-3xl">
-        &#9776;
-      </label>
-
-      <nav class="hidden peer-checked:flex absolute top-full left-0 w-full bg-[#111315] border-b border-[#34383A] flex-col gap-5 p-5 z-50 md:static md:flex md:w-auto md:flex-row md:items-center md:border-0 md:p-0 md:gap-8">
+      <nav id="site-nav" aria-label="Main navigation" class="hidden absolute top-full left-0 w-full bg-[#111315] border-b border-[#34383A] flex-col gap-5 p-5 z-50 md:static md:flex md:w-auto md:flex-row md:items-center md:border-0 md:p-0 md:gap-8">
         <a href="index.html" class="text-white hover:text-[#D7FF45]">
           Home
         </a>
@@ -38,6 +37,7 @@
           Join Now
         </a>
       </div>
+    <button type="button" id="theme-toggle" aria-label="Switch to light theme" aria-pressed="false" class="shrink-0 border border-[#34383A] rounded-lg px-3 py-2 text-sm font-semibold hover:text-[#D7FF45]">Light</button>
     </div>
   </header>
 
@@ -132,28 +132,39 @@
           </h2>
           <p class="text-[#A1A1AA] text-center text-sm mb-8">Have questions or want to train with a coach? Drop us a message.</p>
 
-          <form action="#" method="POST" class="space-y-6">
+          <form id="booking-form" action="#" method="POST" class="space-y-6" novalidate>
             <div>
               <label for="name" class="block text-sm font-semibold text-white mb-2">Full name</label>
               <input type="text" id="name" name="name" placeholder="Your name" required 
-                class="w-full bg-[#111315] border border-[#34383A] rounded-lg px-4 py-3 text-white placeholder-[#A1A1AA] focus:outline-none focus:border-[#D7FF45] transition-colors">
+                class="w-full bg-[#111315] border border-[#34383A] rounded-lg px-4 py-3 text-white placeholder-[#A1A1AA] focus:outline-none focus:border-[#D7FF45] transition-colors" aria-describedby="name-error">
+              <p id="name-error" class="form-error hidden text-sm mt-2" role="alert"></p>
             </div>
 
             <div>
               <label for="email" class="block text-sm font-semibold text-white mb-2">Email address</label>
               <input type="email" id="email" name="email" placeholder="Your email" required 
-                class="w-full bg-[#111315] border border-[#34383A] rounded-lg px-4 py-3 text-white placeholder-[#A1A1AA] focus:outline-none focus:border-[#D7FF45] transition-colors">
+                class="w-full bg-[#111315] border border-[#34383A] rounded-lg px-4 py-3 text-white placeholder-[#A1A1AA] focus:outline-none focus:border-[#D7FF45] transition-colors" aria-describedby="email-error">
+              <p id="email-error" class="form-error hidden text-sm mt-2" role="alert"></p>
+            </div>
+
+            <div>
+              <label for="training-date" class="block text-sm font-semibold text-white mb-2">Preferred training date</label>
+              <input type="date" id="training-date" name="training-date" required aria-describedby="training-date-error" class="w-full min-w-0 bg-[#111315] border border-[#34383A] rounded-lg px-4 py-3 text-white">
+              <p id="training-date-error" class="form-error hidden text-sm mt-2" role="alert"></p>
             </div>
 
             <div>
               <label for="message" class="block text-sm font-semibold text-white mb-2">Message</label>
-              <textarea id="message" name="message" rows="4" placeholder="How can we help?" required 
+              <textarea id="message" name="message" rows="4" maxlength="300" aria-describedby="message-error message-counter" placeholder="How can we help?" required 
                 class="w-full bg-[#111315] border border-[#34383A] rounded-lg px-4 py-3 text-white placeholder-[#A1A1AA] focus:outline-none focus:border-[#D7FF45] transition-colors resize-none"></textarea>
+              <p id="message-counter" class="text-sm text-[#A1A1AA] text-right mt-2" aria-live="polite">0 / 300</p>
+              <p id="message-error" class="form-error hidden text-sm mt-2" role="alert"></p>
             </div>
 
             <button type="submit" class="w-full bg-[#D7FF45] text-[#111315] font-bold py-3 px-7 rounded-lg hover:bg-white active:bg-white transition-colors">
               Send Message
             </button>
+            <p id="form-success" class="hidden text-[#D7FF45] text-sm font-semibold" role="status"></p>
           </form>
         </div>
       </div>
