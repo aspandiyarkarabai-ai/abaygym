@@ -43,4 +43,11 @@ bookingForm.addEventListener("submit", event => {
 
 const messageCounter = document.querySelector("#message-counter");
 
+function updateCharacterCounter() {
+    const count = messageInput.value.length;
+    messageCounter.textContent = count + " / 300" + (count >= 270 ? " — approaching the limit" : "");
+    messageCounter.classList.toggle("counter-warning", count >= 270);
+}
 
+messageInput.addEventListener("input", updateCharacterCounter);
+updateCharacterCounter();
