@@ -1,4 +1,3 @@
-// R4: Validate each field, prevent reload and clear a valid form.
 const bookingForm = document.querySelector("#booking-form");
 const nameInput = document.querySelector("#name");
 const emailInput = document.querySelector("#email");
@@ -42,14 +41,6 @@ bookingForm.addEventListener("submit", event => {
     }
 });
 
-// Extra: Count message characters and warn close to the limit.
 const messageCounter = document.querySelector("#message-counter");
 
-function updateCharacterCounter() {
-    const count = messageInput.value.length;
-    messageCounter.textContent = count + " / 300" + (count >= 270 ? " — approaching the limit" : "");
-    messageCounter.classList.toggle("counter-warning", count >= 270);
-}
 
-messageInput.addEventListener("input", updateCharacterCounter);
-updateCharacterCounter();
