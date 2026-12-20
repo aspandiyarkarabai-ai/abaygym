@@ -1,51 +1,98 @@
-# PULSE FITNESS — Midterm 2
+# PULSE Fitness - Web Technologies Final
 
-A four-page fitness website developed from the Midterm 1 project. The original HTML layout, Tailwind CSS, images and membership prices are retained. All new interactive behavior uses vanilla JavaScript.
+PULSE Fitness is a responsive fitness club website continued from the `abaygym` Midterm 2 project. Visitors explore training programs, compare membership plans and send a training request. A small staff page manages program cards and reviews requests. The final version uses vanilla HTML/CSS/JavaScript (existing Tailwind utilities), Node.js + Express and PostgreSQL. There are no customer accounts, payment processing, dashboard analytics or additional database tables.
 
-## Run the website
+## Team and responsibilities
 
-Open `project web/index.html` with VS Code Live Server (or another local HTTP server). Do not double-click the HTML file: the JSON request needs HTTP rather than `file://`. On GitHub Pages, use the existing published website URL. No backend or dependencies need to be installed.
+Final-project responsibility areas (agree these as a team and record actual contributions in GitHub):
 
-## Midterm 2 features
+| Member | Responsibility | Files to review, test and commit |
+|---|---|---|
+| Ануарұлы Абай | Frontend layout, visual design, responsive pages and card appearance | `public/*.html`, `public/css/`, `public/images/` |
+| Қарабай Аспандияр | Browser JavaScript, Fetch-based card loading, search/filter, calculator, navigation and theme | `public/js/common.js`, `public/js/home.js`, `public/js/memberships.js`, `public/js/first-visit.js` |
+| Гуркин Алексей | Server and database integration, five REST API routes, SQL persistence, program CRUD and administrator access | `server.js`, `db.js`, `setup.js`, `database/`, `private/admin.html`, `public/js/admin.js` |
+| Мелис Асанали | Contact form, browser validation, feedback fixes, functional testing and documentation | `public/contact.html`, `public/js/contact.js`, `validation.js`, `tests/`, `README.md`, `docs/` |
 
-Replace the role labels in the Owner column with the real team members' names before submission. Each member owns exactly two features.
+Shared responsibility: review the SQL schema and seed data together, test database integration and verify the end-to-end demo. These areas are assigned for the final; individual completed contributions should reflect the work actually performed. Each member commits their own work. Source attribution is recorded in `docs/SOURCES.md`.
 
-| Owner | Feature | Page | Source |
+## Fixes (Midterm feedback)
+
+The actual lecturer's Midterm feedback was not supplied. The following are observed issues/improvements, not invented feedback. Replace or supplement this table with the actual feedback before submission. If there truly were no mistakes, state “No mistakes in the Midterm feedback”.
+
+| Observed issue or change | What changed | File(s) |
+|---|---|---|
+| Stray `>` character above coach cards | Removed invalid stray text | `public/contact.html` |
+| Membership page logo linked to memberships instead of home | Corrected the logo link | `public/memberships.html` |
+| Card layout used fragile width calculations | Responsive 1/2/3/4-column grid; long text wraps | `public/memberships.html`, `public/js/memberships.js`, `public/css/theme.css` |
+| Cards loaded from local JSON; form only simulated submission | Added real PostgreSQL-backed JSON routes and Fetch flows | `server.js`, `public/js/memberships.js`, `public/js/contact.js` |
+
+## Run on a new Windows computer
+
+1. Install **Node.js 22 LTS** and PostgreSQL with pgAdmin (if already installed, keep them).
+2. In pgAdmin, connect to your existing PostgreSQL server. Right-click **Databases → Create → Database** and name a NEW empty database `pulse_web`. Do not reuse or delete `pulse_fitness` from the SQL course.
+3. Extract the ZIP. Open the directory containing `package.json` in VS Code, or type `cmd` in File Explorer's address bar while inside that folder.
+4. Run `npm install` (this also creates `package-lock.json`; commit the lockfile).
+5. Run `copy .env.example .env` in Command Prompt (PowerShell: `Copy-Item .env.example .env`; macOS/Linux: `cp .env.example .env`). Open `.env` in a text editor and replace `PGPASSWORD` with your PostgreSQL password. Check `PGHOST`, `PGPORT`, `PGUSER` against pgAdmin. Replace `ADMIN_PASSWORD` with a new private password of 12+ characters. Do not commit `.env`.
+6. Run `npm start`. It creates both tables, inserts ten cards on first launch and starts Express on port 3000. Later restarts preserve your data. Keep this terminal open.
+7. Public site: <http://localhost:3000>. Staff page: <http://localhost:3000/admin.html>. Browser login: username `admin`, password from your own `.env` file. There are no individual accounts or auth tables.
+8. To stop the server, press Ctrl+C. To start it again, run `npm start`.
+
+If npm is not recognized, restart the terminal after installing Node.js. If PostgreSQL connection fails, check its Windows service, database name, port and password. If port 3000 is busy, change `PORT` in `.env` and use the new port in the browser. Use fictional contact details in this educational demo.
+
+## API (JSON)
+
+| Method | Route | Purpose | Status |
 |---|---|---|---|
-| Home owner | R1 — Burger menu (opens, closes and closes on link click) | All pages | `js/common.js` |
-| Home owner | Image slider (previous/next, keyboard arrows, looping) | Home | `js/home.js` |
-| Memberships owner | R3 — Eight cards loaded from JSON, search, category filter, empty/loading/error states | Memberships | `js/memberships.js`, `data/items.json` |
-| Memberships owner | Membership calculator (plan × months, updates on input) | Memberships | `js/memberships.js` |
-| Contact owner | R4 — Form validation (required fields, email format, non-past training date, reset after success) | Contact | `js/contact.js` |
-| Contact owner | Character counter (300-character limit and warning at 270) | Contact | `js/contact.js` |
-| First Visit owner | R2 — Dark/light theme saved in localStorage | All pages | `js/common.js`, `css/theme.css` |
-| First Visit owner | Scroll-to-top button | First Visit | `js/first-visit.js` |
+| GET | `/api/programs` | Load all training cards | 200 + array |
+| POST | `/api/programs` | Add a program (admin) | 201 / 400 |
+| DELETE | `/api/programs/:id` | Delete a program (admin) | 204 / 404 |
+| POST | `/api/requests` | Save a visitor request | 201 / 400 |
+| GET | `/api/requests` | List visitor requests (admin) | 200 + array |
 
-**Bonus:** `fetch()` with `async/await` loads `data/items.json` instead of `data.js`. The contact form is a front-end demonstration; it does not send or store personal information.
+All errors use JSON with an `error` message; unexpected errors are logged and return 500. HTTP 204 intentionally has no response body. Admin endpoints also return 401 without credentials. `req.body` contains the POST JSON and `req.params.id` is the DELETE path parameter. All queries containing input use PostgreSQL placeholders `$1`, `$2`, etc. The backend validates strings, categories, email, dates and lengths again. The frontend uses `textContent`, not visitor text inserted into `innerHTML`.
 
-## Project structure
+## Database (two tables)
+
+| Table | Field | Type / rule |
+|---|---|---|
+| programs | id | SERIAL PRIMARY KEY |
+| programs | name | VARCHAR(100), non-empty |
+| programs | category | VARCHAR(20), CHECK (Strength, Cardio, Group, Personal) |
+| programs | image | VARCHAR(200), NOT NULL (local image) |
+| programs | alt | VARCHAR(150), NOT NULL |
+| programs | description | VARCHAR(500), non-empty |
+| programs | details | VARCHAR(120), non-empty |
+| contact_requests | id | SERIAL PRIMARY KEY |
+| contact_requests | name | VARCHAR(100), non-empty |
+| contact_requests | email | VARCHAR(254), NOT NULL, basic CHECK |
+| contact_requests | preferred_date | DATE, NOT NULL |
+| contact_requests | message | VARCHAR(300), non-empty |
+| contact_requests | created_at | TIMESTAMPTZ, default current time |
+
+`database/schema.sql` creates both tables. `database/seed.sql` inserts ten real program descriptions. `setup.js` initializes an empty database in a transaction and skips seeding if the programs table already exists. The two tables do not need a foreign key because a contact request is not necessarily about a specific program. PostgreSQL, not JavaScript or JSON files, stores the live records.
+
+## Files
 
 ```text
-project web/
-  index.html
-  memberships.html
-  contact.html
-  first-visit.html
-  images/             # original assets
-  css/theme.css       # light-theme overrides, validation feedback
-  data/items.json     # eight training program objects
-  js/tailwind.js      # existing Tailwind library, unchanged
-  js/common.js        # burger and theme
-  js/home.js          # slider
-  js/memberships.js   # cards and calculator
-  js/contact.js       # validation and character counter
-  js/first-visit.js   # scroll-to-top
+public/             # four existing Midterm pages, CSS, JS, images
+private/admin.html  # protected staff page (not in public navigation)
+server.js           # five API endpoints and static serving
+validation.js       # POST validation
+db.js              # PostgreSQL connection pool
+setup.js            # first-run schema and seed
+database/          # schema.sql and seed.sql
+docs/              # presentation.pdf, editable PPTX and defense notes
+tests/             # validation and API smoke tests
+package.json       # dependencies and commands
+.env.example       # sample settings, no real credentials
+.gitignore         # secrets and dependencies excluded
+render.yaml        # optional Render Blueprint configuration
 ```
 
-## Before submitting
+## Test and demonstrate
 
-- Confirm the four new program names and descriptions; they currently reuse the existing relevant training photos.
-- Apply any remaining lecturer feedback from Midterm 1.
-- Test every feature at 375px and 1280px with the browser console open, including the live GitHub Pages version.
-- Each member must implement/review their assigned features, explain the code and make at least three meaningful JavaScript commits from their own account. The ZIP does not include Git history.
-- Update the owner names in the table and submit the existing GitHub Pages link.
+- `npm test`: nine unit tests for server validation (no database needed).
+- With `npm start` running in another terminal, `npm run test:api`: exercise all five endpoints with valid and invalid input, authentication, create/list/delete. Uses fictional values and cleans up its own rows; run against a local test database only.
+- In the browser: 375px and desktop, burger menu, theme, slider, filters, calculator, contact form, First Visit scroll controls and admin. Use DevTools Console and Network.
+- Submit the form incorrectly and then correctly; show the request in admin; add a card and reload the public page; delete the card; restart and confirm data persists. For persistence demonstration, keep a new card until after restart, then delete it.
+
