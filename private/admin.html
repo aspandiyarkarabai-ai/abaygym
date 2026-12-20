@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | PULSE Fitness</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script src="/js/tailwind.js"></script>
+  <link rel="stylesheet" href="/css/theme.css">
+  <script src="/js/admin.js" defer></script>
+</head>
+<body class="bg-[#111315] text-white min-h-screen">
+  <header class="border-b border-[#34383A] bg-[#111315]">
+    <div class="max-w-7xl mx-auto px-5 py-5 flex flex-wrap items-center justify-between gap-4">
+      <a href="/" class="text-[#D7FF45] font-extrabold text-2xl">PULSE</a>
+      <a href="/memberships.html#training" class="text-sm text-[#A1A1AA] hover:text-[#D7FF45]">View public programs →</a>
+    </div>
+  </header>
+  <main class="max-w-7xl mx-auto px-5 md:px-8 py-10">
+    <p class="text-[#D7FF45] uppercase tracking-widest text-sm font-bold">Staff / Web final demo</p>
+    <h1 class="text-4xl md:text-6xl font-extrabold mt-3 mb-3">Manage <span class="text-[#D7FF45]">programs.</span></h1>
+    <p class="text-[#A1A1AA] mb-8">Add or remove training cards and review visitor requests stored in PostgreSQL.</p>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <section class="min-w-0 bg-[#1D2023] rounded-xl border border-[#34383A] p-5 md:p-6">
+        <h2 class="text-2xl font-bold mb-5">Add a program</h2>
+        <form id="program-form" class="space-y-4">
+          <div><label for="name" class="block mb-2 text-sm">Program name</label><input id="name" name="name" required maxlength="100" class="w-full bg-[#111315] border border-[#34383A] rounded-lg p-3" placeholder="e.g. Mobility Basics"></div>
+          <div><label for="category" class="block mb-2 text-sm">Category</label><select id="category" name="category" required class="w-full bg-[#111315] border border-[#34383A] rounded-lg p-3"><option>Strength</option><option>Cardio</option><option>Group</option><option>Personal</option></select></div>
+          <div><label for="description" class="block mb-2 text-sm">Description</label><textarea id="description" name="description" required maxlength="500" rows="3" class="w-full bg-[#111315] border border-[#34383A] rounded-lg p-3"></textarea></div>
+          <div><label for="details" class="block mb-2 text-sm">Training details</label><input id="details" name="details" required maxlength="120" class="w-full bg-[#111315] border border-[#34383A] rounded-lg p-3" placeholder="e.g. Mobility · Balance"></div>
+          <button class="w-full bg-[#D7FF45] text-[#111315] font-bold rounded-lg py-3" type="submit">Add program</button>
+          <p id="admin-status" role="status" class="text-sm text-[#A1A1AA]"></p>
+        </form>
+      </section>
+      <section class="min-w-0 bg-[#1D2023] rounded-xl border border-[#34383A] p-5 md:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5"><h2 class="text-2xl font-bold">Current programs</h2><button type="button" id="reload-programs" class="border border-[#34383A] rounded-lg px-3 py-2 text-sm">Reload</button></div>
+        <p id="program-list-status" class="text-[#A1A1AA] text-sm mb-3" role="status">Loading...</p>
+        <div id="admin-programs" class="space-y-2"></div>
+      </section>
+    </div>
+    <section class="mt-6 bg-[#1D2023] rounded-xl border border-[#34383A] p-5 md:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5"><h2 class="text-2xl font-bold">Visitor requests</h2><button type="button" id="reload-requests" class="border border-[#34383A] rounded-lg px-3 py-2 text-sm">Reload</button></div>
+      <p id="request-list-status" class="text-[#A1A1AA] text-sm mb-3" role="status">Loading...</p>
+      <div id="admin-requests" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+  </main>
+</body>
+</html>
