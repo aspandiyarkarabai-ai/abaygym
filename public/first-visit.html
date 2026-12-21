@@ -7,6 +7,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script src="js/tailwind.js" defer></script>
   <link rel="stylesheet" href="css/theme.css">
+  <style>.light-theme #gym-bag label:has(:checked) { color: #465d00; background: #f4f9e5; }</style>
   <script src="js/common.js" defer></script>
   <script src="js/first-visit.js" defer></script>
 </head>
@@ -35,8 +36,8 @@
         <h1 id="visit-title" tabindex="-1" class="text-6xl font-extrabold uppercase leading-none tracking-tighter lg:text-8xl">
           First <span class="text-[#D7FF45]">visit.</span>
         </h1>
-        <button id="resume-reading" type="button"
-                class="hidden fixed bottom-5 right-5 z-40 rounded-lg bg-[#D7FF45] px-4 py-3 text-sm font-bold text-[#111315] shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2">
+        <button id="resume-reading" type="button" hidden
+                class="fixed bottom-5 right-5 z-40 rounded-lg bg-[#D7FF45] px-4 py-3 text-sm font-bold text-[#111315] shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2">
           Resume reading <span aria-hidden="true">↓</span>
         </button>
         <p class="mt-3 max-w-[42ch] leading-relaxed text-[#AFB1B3] md:mt-0 md:max-w-[30ch]">
@@ -80,31 +81,52 @@
            обновите также описание alt, которое читают экранные дикторы. -->
     </div>
 
-    <section aria-labelledby="pack-title" class="border-y border-[#383B3E] bg-[#1D2023] py-8 md:py-10">
-      <div class="mx-auto flex max-w-7xl flex-col gap-4 px-5 md:px-8 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
-        <div>
-          <h2 id="pack-title" class="text-3xl font-extrabold uppercase leading-none tracking-tighter lg:text-4xl">Pack your bag</h2>
-          <p class="mt-1 text-[#AFB1B3]">Tick off the essentials as you pack.</p>
+    <section id="gym-bag" aria-labelledby="pack-title" class="border-y border-[#383B3E] bg-[#1D2023] py-8 md:py-10">
+      <div class="mx-auto flex max-w-7xl flex-col gap-6 px-5 md:px-8 lg:flex-row lg:items-center lg:justify-between">
+        <div class="flex items-center gap-5">
+          <div aria-hidden="true" class="shrink-0 rounded-full bg-[#34383A] p-1.5 text-[#D7FF45]"
+               style="background-image:conic-gradient(currentColor var(--packed, 0%), transparent 0)">
+            <span id="bag-progress" class="grid size-16 place-items-center rounded-full bg-[#1D2023] text-xl font-extrabold tabular-nums md:size-20">0%</span>
+          </div>
+          <div>
+            <h2 id="pack-title" class="text-2xl font-extrabold uppercase leading-none tracking-tighter sm:text-3xl xl:text-4xl">Pack your bag</h2>
+            <div class="mt-2 flex items-center gap-3 text-sm">
+              <output class="text-[#AFB1B3]" aria-live="polite"></output>
+              <button type="button" disabled class="flex items-center gap-1.5 font-semibold hover:text-[#D7FF45] disabled:invisible">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 4v6h6M3.5 10A9 9 0 1 1 5 18"/>
+                </svg>
+                Reset
+              </button>
+            </div>
+          </div>
         </div>
-        <fieldset class="flex min-w-0 flex-wrap gap-2.5">
+        <fieldset class="grid min-w-0 gap-3 sm:grid-cols-3 lg:flex-1 lg:max-w-[45rem]">
           <legend class="sr-only">Gym bag checklist</legend>
-          <label class="flex cursor-pointer items-center gap-2 rounded-lg border border-[#61666A] px-4 py-3 focus-within:ring-2">
-            <input type="checkbox" class="peer h-4 w-4 accent-[#D7FF45]">
-            <span class="peer-checked:text-[#D7FF45]">Training shoes</span>
+          <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-[#61666A] px-4 py-4 hover:border-current has-checked:border-current has-checked:bg-[#D7FF45]/5 has-checked:text-[#D7FF45] focus-within:ring-2">
+            <svg aria-hidden="true" class="size-7 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 14l2-9 5 3 1 3 8 4c2 0 3 1 3 3v2H3z M3 17h19 M10 11l-2 2m5-1-2 2m5-1-2 2"/>
+            </svg>
+            <span class="flex-1 text-sm font-semibold xl:text-base">Training shoes</span>
+            <input type="checkbox" value="shoes" class="size-5 shrink-0 cursor-pointer accent-[#D7FF45]">
           </label>
-          <label class="flex cursor-pointer items-center gap-2 rounded-lg border border-[#61666A] px-4 py-3 focus-within:ring-2">
-            <input type="checkbox" class="peer h-4 w-4 accent-[#D7FF45]">
-            <span class="peer-checked:text-[#D7FF45]">Water bottle</span>
+          <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-[#61666A] px-4 py-4 hover:border-current has-checked:border-current has-checked:bg-[#D7FF45]/5 has-checked:text-[#D7FF45] focus-within:ring-2">
+            <svg aria-hidden="true" class="size-7 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 3h6v3H9z M9 6v2c0 1-3 2-3 5v6a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-6c0-3-3-4-3-5V6 M6 13h12M6 17h12"/>
+            </svg>
+            <span class="flex-1 text-sm font-semibold xl:text-base">Water bottle</span>
+            <input type="checkbox" value="water" class="size-5 shrink-0 cursor-pointer accent-[#D7FF45]">
           </label>
-          <label class="flex cursor-pointer items-center gap-2 rounded-lg border border-[#61666A] px-4 py-3 focus-within:ring-2">
-            <input type="checkbox" class="peer h-4 w-4 accent-[#D7FF45]">
-            <span class="peer-checked:text-[#D7FF45]">Hand towel</span>
+          <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-[#61666A] px-4 py-4 hover:border-current has-checked:border-current has-checked:bg-[#D7FF45]/5 has-checked:text-[#D7FF45] focus-within:ring-2">
+            <svg aria-hidden="true" class="size-7 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 20V6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v10h-5 M4 20h11V6a3 3 0 0 1 2-2.8 M4 16h11 M4 13h11"/>
+            </svg>
+            <span class="flex-1 text-sm font-semibold xl:text-base">Hand towel</span>
+            <input type="checkbox" value="towel" class="size-5 shrink-0 cursor-pointer accent-[#D7FF45]">
           </label>
         </fieldset>
       </div>
     </section>
-    <!-- Команде: для новой вещи скопируйте один label внутри fieldset.
-         Сначала должен идти input.peer, затем подпись: от этого зависит подсветка при выборе. -->
 
     <section aria-labelledby="next-title" class="mx-auto grid max-w-7xl gap-6 px-5 py-10 md:grid-cols-[2fr_3fr] md:gap-12 md:px-8 md:py-16">
       <div>
@@ -196,8 +218,8 @@
 
     </div>
   </footer>
-  <button id="scroll-top" type="button" aria-label="Scroll to top" title="Scroll to top"
-          class="hidden fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full bg-[#D7FF45] text-[#111315] shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2">
+  <button id="scroll-top" type="button" hidden aria-label="Scroll to top" title="Scroll to top"
+          class="fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full bg-[#D7FF45] text-[#111315] shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2">
     <span aria-hidden="true" class="pointer-events-none absolute inset-1 rounded-full bg-[conic-gradient(#111315_var(--scroll-progress,0%),transparent_0)]"></span>
     <span aria-hidden="true" class="absolute inset-[6px] grid place-items-center rounded-full bg-[#D7FF45] text-xl font-bold">↑</span>
   </button>
