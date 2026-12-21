@@ -42,31 +42,9 @@ function renderCards(list) {
     programStatus.textContent = list.length === 0 ? "No training programs found." : list.length + " programs found.";
 }
 
-function filterPrograms() {
-    if (!programsLoaded) return;
-    const search = programSearch.value.trim().toLowerCase();
-    const category = programCategory.value;
-    const filtered = programs.filter(program => {
-        return program.name.toLowerCase().includes(search) &&
-            (category === "All" || program.category === category);
-    });
-    renderCards(filtered);
-}
 
-async function loadPrograms() {
-    programStatus.textContent = "Loading...";
-    try {
-        const response = await fetch("/api/programs", { cache: "no-store" });
-        if (!response.ok) throw new Error("Could not load programs");
-        programs = await response.json();
-        programsLoaded = true;
-        filterPrograms();
-    } catch (error) {
-        programStatus.textContent = "Unable to load training programs. Please reload the page.";
-    }
-}
 
-programSearch.addEventListener("input", filterPrograms);
+programSearch.addEventListener("input", filterPrograms);  
 programCategory.addEventListener("change", filterPrograms);
 loadPrograms();
 
