@@ -1,6 +1,6 @@
 
 const photos = [
-    { src: "images/site/about-interior.jpg", alt: "Inside PULSE Gym" },
+    { src: "images/gym-interior.jpg", alt: "Inside PULSE Gym" },
     { src: "images/peso-libre.jpg", alt: "Free weights zone with dumbbells and benches" }
 ];
 const slideImg = document.querySelector("#slide-img");
